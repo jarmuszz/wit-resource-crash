@@ -1,0 +1,5 @@
+package bar:foo;
+
+world foo {
+  export wasi:cli/run@0.2.10;
+}
