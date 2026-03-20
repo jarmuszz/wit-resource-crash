@@ -13,11 +13,14 @@ trait Baz
 @WitImplementation
 object Main extends Run {
   override def run(): Result[Unit, Unit] = {
-    //val arr = Array.empty[Baz] // commenting out this line makes the compiler happy
+    val arr = Array.empty[Baz] // commenting out this line makes the compiler happy
+
+    //var polArr = Array.empty[wasi.io.poll.Pollable] // the crash happens for any resource
+    
 
     val list = List.empty[Baz] // this compiles just fine
     
-    val arrFromList = list.toArray // this also makes the compiler throw
+    //val arrFromList = list.toArray // this also makes the compiler throw
 
     val stdout = wasi.cli.stdout.getStdout()
     stdout.write("Made it to the end :)\n".toCharArray().map(_.toByte))
